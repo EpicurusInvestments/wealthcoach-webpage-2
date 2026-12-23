@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WealthCoach by Epicurus · Todo tu patrimonio en orden. Tu inversión, acompañada.</title>
+<meta name="description" content="WealthCoach by Epicurus reúne tu patrimonio, tus flujos y tus metas en un solo lugar, y te acompaña con un asesor en inversiones registrado ante la CNBV. Prerregistro abierto.">
+<meta name="theme-color" content="#022B1A">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<!-- DEPLOY STEP: og:url y og:image necesitan la URL pública absoluta cuando se publique el sitio. -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:title" content="WealthCoach by Epicurus">
+<meta property="og:description" content="Todo tu patrimonio en orden. Tu inversión, acompañada.">
+<meta property="og:url" content="https://REEMPLAZAR-DOMINIO/">
+<meta property="og:image" content="https://REEMPLAZAR-DOMINIO/assets/img/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/fonts/instrument-serif-regular-wc.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-wc.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+/* Decide el modo del hero antes de pintar: html.scrub = recorrido con scroll; sin la clase = hero fijo.
+   html.frames = el recorrido usa fotogramas en un canvas (pantallas táctiles o angostas) en lugar del video.
+   html.motion-on = la persona pidió ver las animaciones aunque su sistema las tenga apagadas. */
+(function () {
+  var h = document.documentElement, on = false;
+  /* Pantallas demasiado bajas para los textos del recorrido: hero fijo */
+  window.WC_STATIC = [
+    '(max-height: 299px)',
+    '(orientation: portrait) and (max-height: 439px)',
+    '(orientation: landscape) and (max-height: 480px) and (max-width: 599px)'
+  ];
+  window.WC_FRAMES = [
+    '(pointer: coarse)',
+    '(max-width: 720px)',
+    '(orientation: portrait) and (max-width: 1024px)'
+  ];
+  function any(list) { return list.some(function (q) { return matchMedia(q).matches; }); }
+  try { on = localStorage.getItem('wc-motion') === 'on'; } catch (e) {}
+  if (on) h.classList.add('motion-on');
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches && !on;
+  if (any(window.WC_FRAMES)) h.classList.add('frames');
+  if (!reduced && !any(window.WC_STATIC)) h.classList.add('scrub');
+})();
+</script>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<!-- Capa ambiental fija: grano y brillo lento en el universo del video -->
+<div class="ambient" aria-hidden="true"><div class="ambient__glow"></div><div class="ambient__grain"></div></div>
+
+<header class="site-header on-dark is-top" id="top">
+  <div class="site-header__bar wrap">
+    <a class="brand" href="#inicio" aria-label="WealthCoach, inicio">
+      <img class="brand__logo brand__logo--light" src="assets/brand/WC_O5_reducido_negativo.svg" alt="" width="240" height="84">
+      <img class="brand__logo brand__logo--dark" src="assets/brand/WC_O5_reducido_color.svg" alt="" width="240" height="84">
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <ul class="nav__list">
+        <li><a href="#la-app">La app</a></li>
+        <li><a href="#coach">Coach</a></li>
+        <li><a href="#confianza">Confianza</a></li>
+        <li><a href="#como-funciona">Cómo funciona</a></li>
+        <li><a href="#precios">Precios</a></li>
+        <li><a href="#preguntas">Preguntas</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--header" href="#prerregistro">Quiero mi lugar</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-movil">
+      <span class="sr-only">Abrir menú</span>
+      <span class="menu-btn__lines" aria-hidden="true"></span>
+    </button>
+  </div>
+  <div class="menu-movil" id="menu-movil" hidden>
+    <ul>
+      <li><a href="#la-app">La app</a></li>
+      <li><a href="#coach">Coach</a></li>
+      <li><a href="#confianza">Confianza</a></li>
+      <li><a href="#como-funciona">Cómo funciona</a></li>
+      <li><a href="#precios">Precios</a></li>
+      <li><a href="#preguntas">Preguntas</a></li>
+    </ul>
+    <a class="btn btn--gold btn--block" href="#prerregistro">Quiero mi lugar</a>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- ============ HERO: recorrido controlado por scroll ============ -->
+<section class="hero" id="inicio" data-theme="dark" aria-label="Presentación">
+  <div class="stage">
+    <div class="stage__poster" aria-hidden="true"></div>
+    <video class="stage__video" id="hero-video" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    <canvas class="stage__frames" id="hero-frames" aria-hidden="true"></canvas>
+    <div class="scrim" aria-hidden="true"></div>
+
+    <!-- Banda 1: la bruma se aclara -->
+    <div class="band band--1" data-band="0,0.2" data-ramp="0.06">
+      <div class="band__inner">
+        <img class="band__logo" src="assets/brand/WC_O5_principal_negativo.svg" alt="WealthCoach by Epicurus" width="420" height="174">
+        <div class="blur-pair">
+          <p class="band__title blur-pair__sharp">Tu futuro, <em>con perspectiva.</em></p>
+          <p class="band__title blur-pair__soft" aria-hidden="true">Tu futuro, <em>con perspectiva.</em></p>
+        </div>
+        <p class="band__eyebrow">Una visión para cada etapa</p>
+      </div>
+    </div>
+
+    <!-- Banda 2: piezas sueltas -->
+    <div class="band band--2 fx-scatter" data-band="0.24,0.46" data-spread="0.5">
+      <div class="band__inner">
+        <p class="band__title" data-split="chars" data-seed="7">Bancos, AFORE, inmuebles, deudas.</p>
+        <p class="band__sub">Tu dinero está en muchos lugares. ¿Sabes cuánto tienes en total?</p>
+      </div>
+    </div>
+
+    <!-- Banda 3: todo se ordena -->
+    <div class="band band--3 fx-grid" data-band="0.5,0.72" data-spread="0.45">
+      <div class="band__inner">
+        <p class="band__title" data-split="chars" data-seed="21">Una sola vista. <em>Cada cosa en su lugar.</em></p>
+        <p class="band__sub">Y un asesor en inversiones registrado ante la CNBV, de tu lado.</p>
+      </div>
+    </div>
+
+    <!-- Banda 4: llegada y reposo -->
+    <div class="band band--rest fx-rise" data-band="0.77,1" data-ramp="0.1">
+      <div class="band__inner">
+        <h1 class="band__title band__title--rest" data-split="words" data-seed="3">Todo tu patrimonio en orden. <em>Tu inversión, acompañada.</em></h1>
+        <p class="band__sub band__sub--rest">Un asesor en inversiones independiente te acompaña, con tu cuenta a tu nombre en Interactive Brokers. Y la app WealthCoach, incluida en su versión extendida sin costo adicional, ordena tus cuentas, deudas y metas en un solo lugar.</p>
+        <div class="band__ctas">
+          <a class="btn btn--gold" href="#prerregistro">Quiero mi lugar</a>
+          <a class="btn btn--ghost-light" href="#como-funciona">Ver cómo funciona</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hud" aria-hidden="true">
+      <span class="chip hud__stage">Etapa <b class="hud__num">01</b> / 04</span>
+    </div>
+    <div class="hero-progress" aria-hidden="true"><span class="hero-progress__fill"></span></div>
+    <div class="cue" aria-hidden="true">
+      <svg class="ring" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-opacity=".22" stroke-width="2"/><circle class="ring__bar" cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="126" stroke-linecap="round" transform="rotate(-90 24 24)"/></svg>
+      <span class="cue__chev"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span class="cue__label">Desliza</span>
+    </div>
+    <!-- Solo aparece con las animaciones del sistema apagadas (computadora, tableta o teléfono) -->
+    <button class="motion-toggle" type="button" hidden>
+      <span class="motion-toggle__icon" aria-hidden="true"></span>
+      <span class="motion-toggle__label">Ver el recorrido animado</span>
+    </button>
+  </div>
+</section>
+
+<!-- ============ PROBLEMA + LAS PIEZAS SE ORDENAN SOLAS ============ -->
+<section class="sec sec--deep problema" id="problema" data-theme="dark" aria-labelledby="problema-t">
+  <div class="dust" aria-hidden="true"></div>
+  <div class="wrap problema__grid">
+    <div class="problema__copy reveal">
+      <p class="eyebrow eyebrow--gold">El punto de partida</p>
+      <h2 class="h2" id="problema-t">Tu dinero está repartido. <em>Tu panorama, también.</em></h2>
+      <p class="lead">La mayoría de las personas tiene su dinero repartido en bancos, AFORES, inmuebles, deudas e inversiones sueltas. No sabe cuánto tiene en total, a dónde se va su flujo ni si va en camino a sus metas. Y cuando quiere invertir, no sabe con quién hacerlo sin conflictos de interés.</p>
+      <ul class="pains">
+        <li><span class="pains__n">01</span>No saber cuánto tienes realmente.</li>
+        <li><span class="pains__n">02</span>No saber si llegarás al retiro.</li>
+        <li><span class="pains__n">03</span>Tener dinero parado, perdiendo valor.</li>
+        <li><span class="pains__n">04</span>Desconfiar de quien te vende productos.</li>
+      </ul>
+    </div>
+
+    <div class="ordena reveal" id="ordena">
+      <div class="ordena__stage">
+        <div class="ledger" aria-hidden="true">
+          <div class="ledger__head">
+            <span class="ledger__title">Patrimonio neto</span>
+            <span class="ledger__tag">Ejemplo ilustrativo</span>
+          </div>
+          <p class="ledger__group">Activos</p>
+          <div class="ledger__slot" data-slot="0"></div>
+          <div class="ledger__slot" data-slot="1"></div>
+          <div class="ledger__slot" data-slot="2"></div>
+          <div class="ledger__slot" data-slot="3"></div>
+          <div class="ledger__slot" data-slot="4"></div>
+          <p class="ledger__group">Pasivos</p>
+          <div class="ledger__slot" data-slot="5"></div>
+          <div class="ledger__total">
+            <span>Patrimonio neto</span>
+            <span class="ledger__net mono" data-count="4750000" data-prefix="MX$">MX$0</span>
+          </div>
+        </div>
+        <div class="piece" data-piece="0"><span>Departamento</span><b class="mono">MX$3,400,000</b></div>
+        <div class="piece" data-piece="1"><span>Portafolio de inversión</span><b class="mono">MX$1,190,000</b></div>
+        <div class="piece" data-piece="2"><span>Bonos gubernamentales</span><b class="mono">MX$610,000</b></div>
+        <div class="piece" data-piece="3"><span>AFORE</span><b class="mono">MX$550,000</b></div>
+        <div class="piece" data-piece="4"><span>Cuenta de ahorro</span><b class="mono">MX$250,000</b></div>
+        <div class="piece piece--debt" data-piece="5"><span>Crédito hipotecario</span><b class="mono">−MX$1,250,000</b></div>
+      </div>
+      <div class="ordena__controls">
+        <p class="ordena__caption" aria-hidden="true">
+          <span class="ordena__cap ordena__cap--antes">Hoy, cada cosa por su lado.</span>
+          <span class="ordena__cap ordena__cap--despues">Con WealthCoach, todo en su lugar.</span>
+        </p>
+        <button class="ordena__replay" type="button">Ver de nuevo</button>
+      </div>
+      <p class="ordena__help">Así se siente ver todo junto: cada cosa en su lugar, con lo que tienes y lo que debes. Cifras de ejemplo.</p>
+      <p class="sr-only">En este ejemplo, los activos suman 6,000,000 de pesos y el crédito hipotecario es de 1,250,000 pesos. El patrimonio neto queda en 4,750,000 pesos.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ POR QUÉ WEALTHCOACH ============ -->
+<section class="sec sec--ivory porque" id="por-que" aria-labelledby="porque-t">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="eyebrow">Por qué WealthCoach</p>
+      <h2 class="h2" id="porque-t">Tres motivos. <em>Una misma idea: claridad.</em></h2>
+    </header>
+    <div class="porque__arc" aria-hidden="true">
+      <svg viewBox="0 0 1316 230" preserveAspectRatio="none"><defs><linearGradient id="g-arc-1" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#84D6B9"/><stop offset=".52" stop-color="#0F6E56"/><stop offset="1" stop-color="#C9A96E"/></linearGradient></defs><path class="draw" pathLength="1" d="M4 226 C452 4 975 8 1312 226" fill="none" stroke="url(#g-arc-1)" stroke-width="2"/></svg>
+    </div>
+    <ol class="motivos">
+      <li class="motivo reveal">
+        <span class="motivo__n mono">01</span>
+        <h3 class="h3">Todo tu patrimonio en un solo lugar.</h3>
+        <p>No solo la inversión: activos, deudas, flujos y metas, aunque estén en otros bancos.</p>
+      </li>
+      <li class="motivo reveal">
+        <span class="motivo__n mono">02</span>
+        <h3 class="h3">Un asesor independiente, no un vendedor.</h3>
+        <p>Epicurus es Asesor en Inversiones Independiente registrado ante la CNBV. Cobra un porcentaje sobre los activos que administra, no por cada operación, así sus intereses van alineados con los tuyos.</p>
+      </li>
+      <li class="motivo reveal">
+        <span class="motivo__n mono">03</span>
+        <h3 class="h3">Tu cuenta, a tu nombre.</h3>
+        <p>Tu dinero y tus valores quedan en tu propia cuenta en Interactive Brokers, con acceso a más de 170 mercados en 40 países. IBKR es quien resguarda tu dinero y Epicurus no puede retirarlo ni transferirlo a terceros.</p>
+      </li>
+    </ol>
+    <p class="porque__ai reveal"><span class="pill">Pensada con IA desde el inicio</span> La inteligencia artificial está para ayudarte a entender tu información, nunca para decidir tus inversiones.</p>
+  </div>
+</section>
+
+<!-- ============ LA APP ============ -->
+<section class="sec sec--surface app" id="la-app" aria-labelledby="app-t">
+  <div class="wrap">
+    <header class="sec-head sec-head--wide reveal">
+      <p class="eyebrow">La app WealthCoach</p>
+      <h2 class="h2" id="app-t">Todo lo que tienes, <em>en una sola vista.</em></h2>
+      <p class="lead lead--ink">Ordena tus cuentas, deudas y metas, aunque estén en distintos bancos. La versión extendida está incluida, sin costo adicional, con el servicio de asesoría de Epicurus.</p>
+    </header>
+
+    <div class="app__grid">
+      <div class="app__features">
+        <article class="feature is-active" data-shot="0" id="f-patrimonio">
+          <p class="feature__n mono">01 · Patrimonio</p>
+          <h3 class="h3">Ve lo que tienes y lo que debes en una sola pantalla.</h3>
+          <p>Reúne tus cuentas, inversiones, inmuebles y deudas para ver tu patrimonio neto. Sabes dónde estás parado antes de decidir.</p>
+          <figure class="feature__shot"><img src="assets/img/app-patrimonio.webp" alt="Pantalla Patrimonio de la app: total de activos, pasivos y patrimonio neto, con un mapa de tus bienes." width="1030" height="687" loading="lazy" decoding="async"></figure>
+        </article>
+        <article class="feature" data-shot="1" id="f-flujos">
+          <p class="feature__n mono">02 · Flujos</p>
+          <h3 class="h3">Entiende de dónde viene y a dónde va tu dinero.</h3>
+          <p>Tus ingresos y gastos por periodo y por moneda. Te ayuda a ver cuánto puedes ahorrar y en qué moneda lo tienes.</p>
+          <div class="feature__shot feature__shot--mock" aria-hidden="true"></div>
+        </article>
+        <article class="feature" data-shot="2" id="f-metas">
+          <p class="feature__n mono">03 · Metas</p>
+          <h3 class="h3">Ponle número y fecha a lo que quieres lograr.</h3>
+          <p>Define metas como retiro, casa o educación y sigue qué tanto están cubiertas. Ves el avance sin hacer cuentas a mano.</p>
+          <figure class="feature__shot"><img src="assets/img/app-metas.webp" alt="Pantalla Metas: una meta principal con su avance, lo que falta y la trayectoria según tu ahorro mensual." width="1030" height="687" loading="lazy" decoding="async"></figure>
+        </article>
+        <article class="feature" data-shot="3" id="f-carga">
+          <p class="feature__n mono">04 · Carga de estados de cuenta</p>
+          <h3 class="h3">Sube tu estado de cuenta y tú decides qué entra.</h3>
+          <p>Cargas el estado de cuenta, revisas los movimientos y solo se incorporan los que tú apruebas. Nada se agrega sin tu revisión.</p>
+          <p class="feature__note">La plataforma extrae los movimientos, elimina el documento original y guarda solo los datos anonimizados. Coach sugiere categorías y tú las confirmas o las cambias.</p>
+          <figure class="feature__shot"><img src="assets/img/app-carga.webp" alt="Pantalla de revisión de un estado de cuenta: movimientos con categoría propuesta y botones para agregar o no agregar." width="1030" height="687" loading="lazy" decoding="async"></figure>
+        </article>
+        <article class="feature" data-shot="4" id="f-portafolio">
+          <p class="feature__n mono">05 · Portafolio</p>
+          <h3 class="h3">Consulta tu cuenta de inversión desde la app.</h3>
+          <p>Con tu autorización, WealthCoach muestra tu cuenta de Interactive Brokers: posiciones y movimientos en un solo lugar. Tu cuenta sigue siendo tuya.</p>
+          <figure class="feature__shot"><img src="assets/img/app-portafolio.webp" alt="Pantalla Portafolio: posiciones de la cuenta en Interactive Brokers con su valor y su peso." width="1030" height="687" loading="lazy" decoding="async"></figure>
+        </article>
+      </div>
+
+      <div class="app__frame-col" aria-hidden="true">
+       <div class="frame-sticky">
+        <div class="frame">
+          <div class="frame__bar"><i></i><i></i><i></i><span class="frame__url mono">mywealthcoach.io</span></div>
+          <div class="frame__screen">
+            <img class="frame__shot is-active" data-shot="0" src="assets/img/app-patrimonio.webp" alt="" width="1030" height="687" loading="lazy" decoding="async">
+            <div class="frame__shot mock-flujos" data-shot="1">
+              <div class="mf__top"><span class="mf__date mono">Ejemplo ilustrativo</span></div>
+              <div class="mf__body">
+                <p class="mf__title">Flujos</p>
+                <p class="mf__sub">Ingresos y gastos del periodo, por moneda.</p>
+                <div class="mf__chips"><span>Este mes</span><span class="on">6M</span><span>12M</span></div>
+                <div class="mf__cards">
+                  <div><small>Ingresos del periodo</small><b class="mono pos">MX$435,000</b></div>
+                  <div><small>Egresos del periodo</small><b class="mono neg">MX$247,800</b></div>
+                  <div><small>Flujo neto</small><b class="mono pos">MX$187,200</b></div>
+                </div>
+                <div class="mf__chart">
+                  <div class="mf__bars">
+                    <div class="mf__m"><i style="--h:.82"></i><i style="--h:.48"></i><span>jun</span></div>
+                    <div class="mf__m"><i style="--h:.82"></i><i style="--h:.55"></i><span>jul</span></div>
+                    <div class="mf__m"><i style="--h:.9"></i><i style="--h:.62"></i><span>ago</span></div>
+                    <div class="mf__m"><i style="--h:.82"></i><i style="--h:.44"></i><span>sep</span></div>
+                    <div class="mf__m"><i style="--h:.86"></i><i style="--h:.71"></i><span>oct</span></div>
+                    <div class="mf__m"><i style="--h:.82"></i><i style="--h:.52"></i><span>nov</span></div>
+                  </div>
+                  <div class="mf__legend"><span class="l-in">Ingresos</span><span class="l-out">Egresos</span></div>
+                </div>
+                <div class="mf__fx"><span class="mono">MXN 86%</span><div class="mf__fxbar"><i></i></div><span class="mono">USD 14%</span></div>
+              </div>
+            </div>
+            <img class="frame__shot" data-shot="2" src="assets/img/app-metas.webp" alt="" width="1030" height="687" loading="lazy" decoding="async">
+            <img class="frame__shot" data-shot="3" src="assets/img/app-carga.webp" alt="" width="1030" height="687" loading="lazy" decoding="async">
+            <img class="frame__shot" data-shot="4" src="assets/img/app-portafolio.webp" alt="" width="1030" height="687" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="frame__dots"><i class="is-active"></i><i></i><i></i><i></i><i></i></div>
+        <p class="frame__caption">Captura real de la app con datos ficticios, solo ilustrativos.</p>
+       </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COACH ============ -->
+<section class="sec sec--deep coach" id="coach" data-theme="dark" aria-labelledby="coach-t">
+  <div class="dust" aria-hidden="true"></div>
+  <div class="wrap">
+    <header class="sec-head sec-head--center reveal">
+      <svg class="head-arc" viewBox="0 0 320 60" aria-hidden="true"><path class="draw" pathLength="1" d="M4 58 C112 4 220 4 316 58" fill="none" stroke="#C9A96E" stroke-width="1.5"/></svg>
+      <p class="eyebrow eyebrow--gold">Coach · Asistente con IA</p>
+      <h2 class="h2" id="coach-t">Pregúntale<br><em>a tus propios datos.</em></h2>
+      <p class="lead">Coach te ayuda a entender tu información: qué tienes, cómo se mueve tu dinero y qué tan cubiertas están tus metas. Es una herramienta para entender, nunca quien decide tus inversiones.</p>
+    </header>
+
+    <div class="chat reveal">
+      <div class="chat__qs" role="tablist" aria-label="Preguntas de ejemplo para Coach">
+        <button class="chat__q" role="tab" aria-selected="true" aria-controls="chat-panel" data-q="0">¿Cuánto es mi patrimonio neto hoy y cómo cambió desde el mes pasado?</button>
+        <button class="chat__q" role="tab" aria-selected="false" aria-controls="chat-panel" data-q="1" tabindex="-1">¿En qué gasté más este trimestre?</button>
+        <button class="chat__q" role="tab" aria-selected="false" aria-controls="chat-panel" data-q="2" tabindex="-1">¿Qué parte de mi meta de retiro está cubierta hoy?</button>
+        <button class="chat__q" role="tab" aria-selected="false" aria-controls="chat-panel" data-q="3" tabindex="-1">¿Qué significa esta posición de mi portafolio?</button>
+        <button class="chat__q" role="tab" aria-selected="false" aria-controls="chat-panel" data-q="4" tabindex="-1">¿Qué pasaría con mi meta si ahorro $5,000 más al mes?</button>
+      </div>
+      <div class="chat__window">
+        <div class="chat__bar">
+          <span class="chat__who"><img src="favicon.svg" alt="" width="22" height="22"> Coach</span>
+          <span class="chat__demo mono">Conversación de ejemplo · datos ficticios</span>
+        </div>
+        <div class="chat__panel" id="chat-panel" role="tabpanel" aria-live="polite">
+          <p class="msg msg--me"></p>
+          <div class="msg msg--coach">
+            <span class="msg__sim mono" hidden>Simulación</span>
+            <p class="msg__text"></p>
+            <p class="msg__legal">Esto no es una recomendación de inversión. Para tener una recomendación de inversión, consulta a uno de nuestros analistas.</p>
+          </div>
+        </div>
+        <div class="chat__input" aria-hidden="true"><span>Pregunta sobre tus datos…</span><svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 12l16-8-6 16-2-7-8-1z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></div>
+      </div>
+    </div>
+
+    <div class="coach__cols">
+      <div class="coach__col reveal">
+        <h3 class="h4">Por qué puedes confiar en sus respuestas</h3>
+        <ul class="ticks">
+          <li>Usa solo los datos que tú autorizaste.</li>
+          <li>No inventa cifras.</li>
+          <li>Si falta un dato, lo dice.</li>
+          <li>Toda simulación se identifica como tal y nunca como un hecho.</li>
+        </ul>
+      </div>
+      <div class="coach__col reveal">
+        <h3 class="h4">Qué no hace</h3>
+        <ul class="crosses">
+          <li>No da recomendaciones de inversión: esas las da tu asesor de Epicurus, documentadas y acordes a tu perfil.</li>
+          <li>No ejecuta operaciones ni mueve dinero.</li>
+          <li>No promete rendimientos ni predice mercados.</li>
+        </ul>
+      </div>
+      <figure class="coach__consent reveal">
+        <img src="assets/img/app-coach-panel.webp" alt="Panel de Coach en la app: pide autorización para el análisis con inteligencia artificial antes de usar tus datos." width="358" height="442" loading="lazy" decoding="async">
+        <figcaption>Antes de usar tus datos, Coach te pide autorización. Consulta tu información en WealthCoach en modo lectura; no tiene acceso a tu cuenta de Interactive Brokers.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EL SERVICIO ============ -->
+<section class="sec sec--ivory servicio" id="servicio" aria-labelledby="servicio-t">
+  <div class="wrap servicio__grid">
+    <div class="servicio__media reveal">
+      <svg class="servicio__arc" viewBox="0 0 400 120" aria-hidden="true"><path class="draw" pathLength="1" d="M6 116 C140 6 262 6 394 116" fill="none" stroke="#C9A96E" stroke-width="2"/></svg>
+      <figure class="servicio__img">
+        <img src="assets/img/acompanamiento.webp" alt="" width="1200" height="1500" loading="lazy" decoding="async">
+      </figure>
+    </div>
+    <div class="servicio__copy">
+      <header class="reveal">
+        <p class="eyebrow">El servicio de Epicurus</p>
+        <h2 class="h2" id="servicio-t">Tu inversión, <em>acompañada.</em></h2>
+        <p class="lead lead--ink">Epicurus es Asesor en Inversiones Independiente registrado ante la CNBV. Cobra un porcentaje sobre los activos que administra, no por cada operación, así sus intereses van alineados con los tuyos.</p>
+      </header>
+      <ol class="modos">
+        <li class="modo reveal">
+          <span class="modo__n mono">01</span>
+          <div><h3 class="h4">Asesoría de inversiones</h3><p>Epicurus te recomienda; tú decides cada operación.</p></div>
+        </li>
+        <li class="modo reveal">
+          <span class="modo__n mono">02</span>
+          <div><h3 class="h4">Gestión de inversiones</h3><p>Epicurus decide por ti dentro de tu perfil y del Marco General de Actuación.</p></div>
+        </li>
+        <li class="modo reveal">
+          <span class="modo__n mono">03</span>
+          <div><h3 class="h4">Ejecución de operaciones</h3><p>Tú instruyes; no es una recomendación.</p></div>
+        </li>
+      </ol>
+      <p class="servicio__note reveal">Tu perfil de inversionista lo determina un cuestionario regulado, y cada recomendación queda documentada. Hay una persona y una firma registrada detrás de cada decisión.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONFIANZA ============ -->
+<section class="sec sec--surface confianza" id="confianza" aria-labelledby="confianza-t">
+  <div class="wrap">
+    <header class="sec-head sec-head--center reveal">
+      <svg class="head-arc" viewBox="0 0 320 60" aria-hidden="true"><path class="draw" pathLength="1" d="M4 58 C112 4 220 4 316 58" fill="none" stroke="#0F6E56" stroke-width="1.5"/></svg>
+      <p class="eyebrow">Confianza</p>
+      <h2 class="h2" id="confianza-t">Tu dinero, en tu cuenta.<br><em>Tus datos, cuidados.</em></h2>
+    </header>
+
+    <div class="trust">
+      <article class="trust__card reveal">
+        <div class="trust__icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 20 24 9l16 11M11 20v17m26-17v17M17 24v10m7-10v10m7-10v10M7 40h34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3 class="h4">Custodia</h3>
+        <p>Tu dinero y tus valores quedan en una cuenta a tu nombre en Interactive Brokers, que opera en más de 170 mercados en 40 países. IBKR es quien resguarda tu dinero; Epicurus te asesora o gestiona tus inversiones, pero no puede retirarlo ni transferirlo a terceros.</p>
+      </article>
+      <article class="trust__card reveal">
+        <div class="trust__icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M14 6h15l9 9v27H14z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M29 6v9h9M19 24h14M19 30h14M19 36h8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+        <h3 class="h4">Registro ante la CNBV</h3>
+        <p>Epicurus Fund Management, Asesor Independiente, S.A.P.I. de C.V. es Asesor en Inversiones inscrito en el Registro de Asesores en Inversiones que lleva la CNBV, folio de inscripción <span class="mono">111746</span> y folio de registro <span class="mono">30031</span>. La CNBV supervisa exclusivamente los servicios de administración de cartera y de asesoría de inversión individualizada; no supervisa otros servicios, como la app WealthCoach.</p>
+      </article>
+      <article class="trust__card reveal">
+        <div class="trust__icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="11" y="21" width="26" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 21v-5a8 8 0 0 1 16 0v5M24 29v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+        <h3 class="h4">Tu información</h3>
+        <p>Tu identidad se valida con identificación, selfie y prueba de vida, con tu consentimiento expreso para usar biométricos y ubicación. Tus datos se alojan en AWS México (región mx-central-1). Al cargar un estado de cuenta, el documento original se elimina y solo se conservan los movimientos anonimizados.</p>
+      </article>
+      <article class="trust__card trust__card--seals reveal">
+        <h3 class="h4">Nuestros principios</h3>
+        <ul class="seals">
+          <li><svg class="seal" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="32" cy="32" r="22" fill="none" stroke="currentColor" stroke-width=".8" stroke-dasharray="2 3"/><path d="M22 33l7 7 13-15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Nunca mostramos una cifra que no venga de tus datos.</li>
+          <li><svg class="seal" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="32" cy="32" r="22" fill="none" stroke="currentColor" stroke-width=".8" stroke-dasharray="2 3"/><path d="M32 21v14M32 41v1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Te decimos cuando falta información.</li>
+          <li><svg class="seal" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="32" cy="32" r="22" fill="none" stroke="currentColor" stroke-width=".8" stroke-dasharray="2 3"/><path d="M21 38c4-9 8-13 11-6s7 3 11-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Toda simulación está marcada como simulación.</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="respaldo reveal" aria-label="Respaldo">
+      <div class="respaldo__item"><b class="mono" data-count="2016" data-plain>2016</b><span>Registro ante la CNBV desde el 8 de febrero</span></div>
+      <div class="respaldo__item"><b class="mono" data-count="170" data-prefix="+">+170</b><span>Mercados disponibles a través de Interactive Brokers</span></div>
+      <div class="respaldo__item"><b class="mono" data-count="40">40</b><span>Países con acceso desde tu cuenta</span></div>
+      <div class="respaldo__item"><b class="respaldo__place">Polanco</b><span>Oficinas en Goldsmith 40, CDMX</span></div>
+    </div>
+
+    <!-- PENDIENTE: testimonios reales con autorización por escrito (sin hablar de rendimientos). Estas tarjetas son ejemplos de diseño. -->
+    <div class="historias">
+      <figure class="historia reveal">
+        <span class="historia__tag mono">Ejemplo · pendiente de testimonio autorizado</span>
+        <blockquote>“Por primera vez vi todo lo que tengo en una sola pantalla. Ya sé cuánto me falta para el enganche.”</blockquote>
+        <figcaption>Profesionista, 34 años · CDMX</figcaption>
+      </figure>
+      <figure class="historia reveal">
+        <span class="historia__tag mono">Ejemplo · pendiente de testimonio autorizado</span>
+        <blockquote>“Lo que más me tranquiliza es que la cuenta está a mi nombre y que mi asesor me explica cada recomendación.”</blockquote>
+        <figcaption>Directora de finanzas, 42 años · Monterrey</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CÓMO FUNCIONA ============ -->
+<section class="sec sec--ivory como" id="como-funciona" aria-labelledby="como-t">
+  <div class="como__banner reveal">
+    <img src="assets/img/camino.webp" alt="" width="2400" height="1029" loading="lazy" decoding="async">
+    <div class="como__banner-copy wrap">
+      <p class="eyebrow eyebrow--gold">Cómo funciona</p>
+      <h2 class="h2" id="como-t">Cuatro pasos, <em>en línea.</em></h2>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="steps">
+      <svg class="steps__line" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path class="draw draw--scroll" pathLength="1" d="M0 20 C250 2 750 2 1000 20" fill="none" stroke="#C9A96E" stroke-width="1.5"/></svg>
+      <ol class="steps__list">
+        <li class="step reveal">
+          <span class="step__dot mono">1</span>
+          <h3 class="h4">Valida tu identidad.</h3>
+          <p>Desde tu celular: identificación, selfie y prueba de vida. Respondes el cuestionario que define tu perfil de inversionista.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step__dot mono">2</span>
+          <h3 class="h4">Revisamos tu expediente.</h3>
+          <p>Las áreas Financiera, Legal y PLD/FT lo revisan al mismo tiempo.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step__dot mono">3</span>
+          <h3 class="h4">Abres tu cuenta en Interactive Brokers.</h3>
+          <p>A tu nombre. IBKR te pide confirmar, firmas sus contratos y la fondeas desde tu banco.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step__dot mono">4</span>
+          <h3 class="h4">Firmas con Epicurus y empieza el acompañamiento.</h3>
+          <p>Firmas en línea los documentos de Epicurus y tu asesor te acompaña.</p>
+        </li>
+      </ol>
+    </div>
+    <p class="como__rule reveal">Te conviertes en cliente de Epicurus cuando tu cuenta en Interactive Brokers está abierta.</p>
+
+    <div class="mano reveal">
+      <div class="mano__copy">
+        <h3 class="h3">Ten a la mano</h3>
+        <p>Hoy estamos en prerregistro. Cuando puedas abrir tu cuenta, esto es lo que vas a necesitar.</p>
+        <a class="btn btn--primary" href="#prerregistro">Quiero mi lugar</a>
+      </div>
+      <ul class="mano__list">
+        <li><span class="mono">01</span>Identificación vigente: INE o pasaporte mexicano.</li>
+        <li><span class="mono">02</span>Constancia de Situación Fiscal.</li>
+        <li><span class="mono">03</span>Comprobante de domicilio reciente.</li>
+        <li><span class="mono">04</span>Estado de cuenta reciente de la cuenta desde la que fondearás, con cuenta y CLABE o SWIFT visibles.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRECIOS ============ -->
+<!-- PENDIENTE (Armando): publicar el rango solo cuando la Guía de Servicios y el Anexo B coincidan. -->
+<section class="sec sec--deep precios" id="precios" data-theme="dark" aria-labelledby="precios-t">
+  <div class="wrap">
+    <div class="precio reveal">
+      <svg class="precio__arc" viewBox="0 0 600 120" aria-hidden="true"><path class="draw" pathLength="1" d="M6 116 C200 4 400 4 594 116" fill="none" stroke="#C9A96E" stroke-width="1.5"/></svg>
+      <p class="eyebrow eyebrow--gold">Precios</p>
+      <h2 class="h2" id="precios-t">Una comisión clara, <em>sobre lo que administramos.</em></h2>
+      <p class="precio__range mono"><span>0.5%</span> <small>a</small> <span>2.04%</span></p>
+      <p class="precio__what">+ IVA, anual, sobre activos administrados. Se cobra mensualmente.</p>
+      <p class="precio__exact">Tu comisión exacta se acuerda antes de firmar.</p>
+      <ul class="precio__list">
+        <li><b>No se cobra por operación.</b> La comisión no depende del número de operaciones.</li>
+        <li><b>¿Qué la acerca al rango alto?</b> El uso de derivados, más productos estructurados y más servicios complementarios.</li>
+        <li><b>Costos de Interactive Brokers.</b> IBKR cobra directamente sus propios costos, como comisiones de operación y cambio de divisas.</li>
+        <li><b>App incluida.</b> La app WealthCoach en su versión extendida está incluida, sin costo adicional, con el servicio de asesoría.</li>
+        <li><b>Monto mínimo.</b> <span class="pendiente">Por confirmar</span>. Lo daremos a conocer antes de abrir cuentas.</li>
+      </ul>
+      <a class="btn btn--gold" href="#prerregistro">Quiero mi lugar</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PREGUNTAS FRECUENTES ============ -->
+<section class="sec sec--ivory faq" id="preguntas" aria-labelledby="faq-t">
+  <div class="wrap faq__grid">
+    <header class="faq__head reveal">
+      <p class="eyebrow">Preguntas frecuentes</p>
+      <h2 class="h2" id="faq-t">Respuestas claras, <em>sin letras chiquitas.</em></h2>
+      <div class="faq__contact">
+        <p class="faq__contact-t">¿Otra duda?</p>
+        <p>Escríbenos a <a href="mailto:info@epicurus.com.mx">info@epicurus.com.mx</a> o llama al <a href="tel:+525552801216">55 5280-1216</a>.</p>
+      </div>
+    </header>
+    <div class="acc" id="faq-list">
+      <div class="acc__item reveal">
+        <h3><button class="acc__btn" aria-expanded="false" aria-controls="faq-1" id="faq-1-b">¿Dónde queda mi dinero?<i aria-hidden="true"></i></button></h3>
+        <div class="acc__panel" id="faq-1" role="region" aria-labelledby="faq-1-b"><div><p>En una cuenta a tu nombre en Interactive Brokers, que opera en más de 170 mercados en 40 países. IBKR es quien resguarda tu dinero y Epicurus no puede retirarlo ni transferirlo a terceros.</p></div></div>
+      </div>
+      <div class="acc__item reveal">
+        <h3><button class="acc__btn" aria-expanded="false" aria-controls="faq-2" id="faq-2-b">¿Epicurus está regulado?<i aria-hidden="true"></i></button></h3>
+        <div class="acc__panel" id="faq-2" role="region" aria-labelledby="faq-2-b"><div><p>Epicurus es Asesor en Inversiones inscrito ante la CNBV (folios 111746 y 30031). La CNBV supervisa solo sus servicios de asesoría y gestión de inversiones, no otros servicios como la app.</p></div></div>
+      </div>
+      <div class="acc__item reveal">
+        <h3><button class="acc__btn" aria-expanded="false" aria-controls="faq-3" id="faq-3-b">¿Puedo perder dinero?<i aria-hidden="true"></i></button></h3>
+        <div class="acc__panel" id="faq-3" role="region" aria-labelledby="faq-3-b"><div><p>Sí. Toda inversión tiene riesgo y su valor puede subir o bajar. Nadie puede asegurarte un rendimiento. Tu perfil de inversionista limita cuánto riesgo se toma en tu cuenta.</p></div></div>
+      </div>
+      <div class="acc__item reveal">
+        <h3><button class="acc__btn" aria-expanded="false" aria-controls="faq-4" id="faq-4-b">¿Por qué mi cuenta es en dólares?<i aria-hidden="true"></i></button></h3>
+        <div class="acc__panel" id="faq-4" role="region" aria-labelledby="faq-4-b"><div><p>Tu cuenta en IBKR tiene el dólar como moneda base. Por eso su valor en pesos cambia con el tipo de cambio, para bien o para mal.</p></div></div>
+      </div>
+      <div class="acc__item reveal">
+        <h3><button class="acc__btn" aria-expanded="false" aria-controls="faq-5" id="faq-5-b">¿Cuánto cuesta?<i aria-hidden="true"></i></button></h3>
+        <div class="acc__panel" id="faq-5" role="region" aria-labelledby="faq-5-b"><div><p>Comisión anual de 0.5% a 2.04% + IVA sobre activos administrados, cobrada mensualmente. Aparte, IBKR cobra sus propios costos. La app WealthCoach en su versión extendida no tiene costo adicional para clientes.</p></div></div>
+      </div>
+      <div class="acc__item reveal">
+        <h3><button class="acc__btn" aria-expanded="false" aria-controls="faq-6" id="faq-6-b">¿Hay un monto mínimo?<i aria-hidden="true"></i></button></h3>
+        <!-- PENDIENTE (dirección): monto mínimo. -->
+        <div class="acc__panel" id="faq-6" role="region" aria-labelledby="faq-6-b"><div><p>Lo daremos a conocer antes de abrir cuentas. Si te prerregistras, te avisamos en cuanto esté definido.</p></div></div>
+      </div>
+      <div class="acc__item reveal">
+        <h3><button class="acc__btn" aria-expanded="false" aria-controls="faq-7" id="faq-7-b">¿Cómo retiro mi dinero?<i aria-hidden="true"></i></button></h3>
+        <div class="acc__panel" id="faq-7" role="region" aria-labelledby="faq-7-b"><div><p>Desde tu cuenta de Interactive Brokers, siguiendo sus instrucciones. Si quieres terminar el servicio con Epicurus, avisas con al menos 30 días de anticipación.</p></div></div>
+      </div>
+      <div class="acc__item reveal">
+        <h3><button class="acc__btn" aria-expanded="false" aria-controls="faq-8" id="faq-8-b">¿Necesito experiencia invirtiendo?<i aria-hidden="true"></i></button></h3>
+        <div class="acc__panel" id="faq-8" role="region" aria-labelledby="faq-8-b"><div><p>No. El cuestionario define tu perfil según tu experiencia, objetivos y tolerancia al riesgo. Si tu experiencia es limitada, tu perfil se ajusta a un nivel más prudente.</p></div></div>
+      </div>
+      <div class="acc__item reveal">
+        <h3><button class="acc__btn" aria-expanded="false" aria-controls="faq-9" id="faq-9-b">¿Qué pasa con mis datos?<i aria-hidden="true"></i></button></h3>
+        <div class="acc__panel" id="faq-9" role="region" aria-labelledby="faq-9-b"><div><p>Los usamos para identificarte, cumplir con la ley y darte el servicio, conforme a nuestro <a href="#documentos">aviso de privacidad</a>.</p></div></div>
+      </div>
+      <div class="acc__item reveal">
+        <h3><button class="acc__btn" aria-expanded="false" aria-controls="faq-10" id="faq-10-b">¿Cómo pago impuestos por mis inversiones?<i aria-hidden="true"></i></button></h3>
+        <!-- PENDIENTE: respuesta validada por un experto fiscal. Texto provisional. -->
+        <div class="acc__panel" id="faq-10" role="region" aria-labelledby="faq-10-b"><div><p>Depende de tu situación fiscal. Te recomendamos revisarlo con tu asesor fiscal; antes de abrir tu cuenta te compartiremos la información que necesitas para hacerlo.</p></div></div>
+      </div>
+      <div class="acc__item reveal">
+        <h3><button class="acc__btn" aria-expanded="false" aria-controls="faq-11" id="faq-11-b">¿A dónde llevo una queja?<i aria-hidden="true"></i></button></h3>
+        <div class="acc__panel" id="faq-11" role="region" aria-labelledby="faq-11-b"><div><p>A nuestra Unidad Especializada de Atención a Clientes: <a href="tel:+525552801216">55 5280-1216</a>, <a href="mailto:info@epicurus.com.mx">info@epicurus.com.mx</a>, Goldsmith 40, Polanco, CDMX.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CIERRE + PRERREGISTRO ============ -->
+<section class="sec cierre" id="prerregistro" data-theme="dark" aria-labelledby="cierre-t">
+  <div class="cierre__bg" aria-hidden="true"></div>
+  <svg class="cierre__horizon" viewBox="0 0 1600 300" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="g-arc-2" x1="0" x2="1"><stop offset="0" stop-color="#84D6B9" stop-opacity=".2"/><stop offset=".5" stop-color="#C9A96E"/><stop offset="1" stop-color="#84D6B9" stop-opacity=".2"/></linearGradient></defs><path class="draw" pathLength="1" d="M0 296 C520 10 1080 10 1600 296" fill="none" stroke="url(#g-arc-2)" stroke-width="1.6"/></svg>
+  <div class="wrap cierre__grid">
+    <div class="cierre__copy reveal">
+      <p class="eyebrow eyebrow--gold">Prerregistro</p>
+      <h2 class="h2 h2--xl" id="cierre-t">Reserva <em>tu lugar.</em></h2>
+      <p class="lead">Hoy estamos en prerregistro. Déjanos tus datos y te avisamos cuando puedas abrir tu cuenta.</p>
+      <p class="cierre__small">No te pedimos documentos ni datos financieros en este paso.</p>
+    </div>
+    <form class="form reveal" id="form-prerregistro" novalidate>
+      <div class="form__demo" role="note">Modo demostración: este formulario todavía no envía datos.</div>
+      <div class="field">
+        <label for="f-nombre">Nombre completo</label>
+        <input id="f-nombre" name="nombre" type="text" autocomplete="name" required placeholder="Como aparece en tu identificación">
+        <p class="field__err" id="f-nombre-err" aria-live="polite"></p>
+      </div>
+      <div class="field">
+        <label for="f-correo">Correo electrónico</label>
+        <input id="f-correo" name="correo" type="email" autocomplete="email" inputmode="email" required placeholder="tu@correo.com">
+        <p class="field__err" id="f-correo-err" aria-live="polite"></p>
+      </div>
+      <div class="field">
+        <label for="f-tel">Teléfono celular</label>
+        <input id="f-tel" name="telefono" type="tel" autocomplete="tel-national" inputmode="numeric" required placeholder="10 dígitos">
+        <p class="field__err" id="f-tel-err" aria-live="polite"></p>
+      </div>
+      <input type="hidden" name="invitacion" id="f-inv">
+      <input type="hidden" name="oleada" id="f-ola">
+      <div class="check">
+        <input id="f-aviso" name="aviso" type="checkbox" required>
+        <label for="f-aviso">He leído y acepto el <a href="#documentos">aviso de privacidad</a>.</label>
+      </div>
+      <p class="field__err" id="f-aviso-err" aria-live="polite"></p>
+      <button class="btn btn--gold btn--block" type="submit">Quiero mi lugar</button>
+      <p class="form__legal">El prerregistro no implica la apertura de una cuenta ni la contratación de servicios.</p>
+      <div class="form__ok" hidden tabindex="-1">
+        <svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="none" stroke="#C9A96E" stroke-width="1.4"/><path class="draw" pathLength="1" d="M20 33l8 8 16-18" fill="none" stroke="#C9A96E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <p class="form__ok-t">Gracias, <span class="form__ok-name"></span>.</p>
+        <p>Tu lugar está apartado. Te escribiremos cuando puedas abrir tu cuenta.</p>
+        <p class="form__ok-demo">Modo demostración: estos datos no se enviaron a ningún lado.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer" data-theme="dark">
+  <div class="wrap">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <img src="assets/brand/WC_O5_principal_negativo.svg" alt="WealthCoach by Epicurus" width="380" height="158" loading="lazy">
+        <p>Tu futuro, con perspectiva.</p>
+      </div>
+      <nav class="footer__col" aria-label="Secciones">
+        <p class="footer__t">WealthCoach</p>
+        <ul>
+          <li><a href="#la-app">La app</a></li>
+          <li><a href="#coach">Coach</a></li>
+          <li><a href="#como-funciona">Cómo funciona</a></li>
+          <li><a href="#precios">Precios</a></li>
+          <li><a href="#preguntas">Preguntas</a></li>
+        </ul>
+      </nav>
+      <!-- PENDIENTE: enlaces a los PDF finales de cada documento. -->
+      <nav class="footer__col" id="documentos" aria-label="Documentos legales">
+        <p class="footer__t">Avisos legales y documentos</p>
+        <ul>
+          <li><a href="#documentos" data-pendiente>Términos y condiciones de uso de plataforma</a></li>
+          <li><a href="#documentos" data-pendiente>Aviso de privacidad</a></li>
+          <li><a href="#documentos" data-pendiente>Solicitud de derechos ARCO</a></li>
+          <li><a href="#documentos" data-pendiente>Formato de reclamaciones</a></li>
+          <li><a href="#documentos" data-pendiente>Marco General de Actuación</a></li>
+          <li><a href="#documentos" data-pendiente>Guía de servicios de inversión</a></li>
+        </ul>
+      </nav>
+      <div class="footer__col">
+        <p class="footer__t">Atención a clientes (UEAC)</p>
+        <ul class="footer__contact">
+          <li><a href="tel:+525552801216">55 5280-1216</a></li>
+          <li><a href="mailto:info@epicurus.com.mx">info@epicurus.com.mx</a></li>
+          <li>Goldsmith 40, Polanco, C.P. 11550, CDMX</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="legal">
+      <p>Epicurus Fund Management, Asesor Independiente, S.A.P.I. de C.V. es Asesor en Inversiones inscrito en el Registro de Asesores en Inversiones que lleva la CNBV, folio de inscripción 111746 y folio de registro 30031. La CNBV supervisa exclusivamente los servicios de administración de cartera y de asesoría de inversión individualizada; no supervisa otros servicios, como la app WealthCoach.</p>
+      <p>Toda inversión implica riesgos, incluida la pérdida del capital invertido. No es posible asegurar rendimiento alguno. Los rendimientos pasados no son indicativos de rendimientos futuros.</p>
+      <p>Las cuentas en Interactive Brokers tienen el dólar estadounidense como moneda base; su valor en pesos varía con el tipo de cambio.</p>
+      <p>Toda simulación se identifica como tal y no constituye una recomendación ni una promesa de resultados.</p>
+      <p>Los recursos y valores permanecen en custodia de Interactive Brokers, en una cuenta a nombre del cliente. Epicurus no recibe ni resguarda recursos de sus clientes.</p>
+      <p>El prerregistro no implica la apertura de una cuenta ni la contratación de servicios.</p>
+      <p>Las capturas de la app usan datos ficticios con fines ilustrativos. Las imágenes de ambiente de este sitio fueron generadas con inteligencia artificial.</p>
+    </div>
+    <p class="footer__copy">© 2026 Epicurus Fund Management, Asesor Independiente, S.A.P.I. de C.V.</p>
+  </div>
+</footer>
+
+<script src="assets/site.js" defer></script>
+</body>
+</html>
